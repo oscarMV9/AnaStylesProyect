@@ -1,0 +1,64 @@
+        {% load static %}
+        <aside class="fixed w-[80px] h-dvh z-20 py-2 shadow-xl bg-[#fff] transition-all duration-200 ease-in border-r-2" id="sidebar">
+            <div class="flex items-center">
+                <div id="logo">
+                    <img src="{% static 'img/logo_ana.png' %}" alt="Logo" class="h-20 w-auto" />
+                </div>
+            </div>
+            <div class="grid place-items-start gap-4">
+                <div class="w-full flex items-center">
+                    <a href="{% url 'indexPage' %}" class="font-bold w-full py-4 px-6 hover:bg-[#d8d8d8]">
+                        <div class="w-full flex gap-4 items-center">
+                            <img src="{% static 'img/icons/icon_house.png' %}" alt="">
+                            <h1 class="font-bold hidden sidebar-text" aria-colspan="Z">inicio</h1>
+                        </div>
+                    </a>
+                </div>
+                <div class="w-full flex items-center">
+                    <a href="" class="font-bold w-full py-4 px-6 hover:bg-[#d8d8d8]">
+                        <div class="w-full flex gap-4 items-center">
+                            <img src="{% static 'img/icons/logo_producto.png' %}" alt="">
+                            <h1 class="font-bold hidden sidebar-text" id="text">Productos</h1>
+                        </div>
+                    </a>
+                </div>
+                <div class="w-full flex items-center">
+                    <a href="{% url 'ingreso' %}" class="font-bold w-full py-4 px-6 hover:bg-[#d8d8d8]">
+                        <div class="w-full flex gap-4 items-center">
+                            <img src="{% static 'img/icons/login_icon.png' %}" alt="">
+                            <h1 class="font-bold hidden sidebar-text">Ingresar</h1>
+                        </div>
+                    </a>
+                </div>
+                <div class="w-full flex items-center">
+                    <a href="{% url 'registro' %}" class="font-bold w-full py-4 px-6 hover:bg-[#d8d8d8]">
+                        <div class="w-full flex gap-4 items-center">
+                            <img src="{% static 'img/icons/registro_icon.png' %}" alt="">
+                            <h1 class="font-bold hidden sidebar-text">Registrarme</h1>
+                        </div>
+                    </a>
+                </div>
+                <div class="w-full flex items-center">
+                    <a href="{% url 'registro' %}" class="font-bold w-full py-4 px-6 hover:bg-[#d8d8d8]">
+                        <div class="w-full flex gap-4 items-center">
+                            <img src="{% static 'img/icons/info_icon.png' %}" alt="">
+                            <h1 class="font-bold hidden sidebar-text">Nosotros</h1>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </aside>
+<script>
+    document.getElementById('logo').addEventListener('click', function() {
+    let sidebarOpen = document.getElementById('sidebar').classList.toggle('w-[200px]');
+    let texts = document.querySelectorAll('.sidebar-text');
+
+    texts.forEach(text => {
+        if (sidebarOpen) {
+            text.classList.remove('hidden');
+        } else {
+            text.classList.add('hidden');
+        }
+    });
+});
+</script>

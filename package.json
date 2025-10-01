@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.13",
+    "tailwindcss": "^4.1.13",
+    "tailwindcss-animated": "^2.0.0"
+  },
+  "scripts": {
+    "watch:css": "npx @tailwindcss/cli -i ./ana_styles/static/src/styles.css -o ./ana_styles/static/dist/styles.css --watch"
+  }
+}
