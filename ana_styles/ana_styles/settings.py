@@ -25,6 +25,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'autentications',
     'indexPages',
+    'productos',
 ]
 
 TAILWIND_APP_NAME = "theme"

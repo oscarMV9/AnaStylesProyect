@@ -61,7 +61,7 @@ def ingreso(request):
             # se logea el usuario
             login(request, user)
             messages.success(request, f"Bienvenido {user.username}")
-            return redirect('inicio')
+            return redirect('indexPage')
         else:
             # en caso que no sea valido manda mensaje de error
             messages.error(request, "Ups, verifique sus credenciales")
@@ -71,4 +71,4 @@ def ingreso(request):
 # funcion para cerrar sesion
 def logout_view(request):
     logout(request)
-    return redirect('ingreso')
+    return redirect('indexPage')
