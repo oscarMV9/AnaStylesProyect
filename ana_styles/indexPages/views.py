@@ -1,4 +1,6 @@
 from django.shortcuts import render
+from productos.models import Producto
 
 def indexPages(request):
-    return render(request, 'inicio.html')
+    productos = Producto.objects.all()
+    return render(request, 'inicio.html',{'productos':productos})

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'dist/styles.css' %}">
+    <title>Ana Styles</title>
+</head>
+<body>
+    <section class="max-w-4xl p-6 mx-auto bg-white rounded-md shadow-md border-2 mt-20">
+      <div class="w-full flex gap-4 items-center p-2">
+        <img src="{% static 'img/logo_ana.png' %}" alt="Foto actual" class="h-16 w-16 rounded-full object-cover border">
+        <h2 class="text-lg font-semibold text-black capitalize">Editar Perfil</h2>
+      </div>
+      <form method="POST" enctype="multipart/form-data" class="mt-6">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div>
+            <label class="text-black font-bold" for="username">Nombre de usuario</label>
+            <input id="username" name="username" type="text"
+                  placeholder="{{ user.username }}"
+                  class="block w-full px-4 py-2 mt-2 text-black bg-white border border-black rounded-md
+                          focus:border-[#ef0] focus:ring focus:ring-pink-200 focus:ring-opacity-50
+                          focus:outline-none">
+          </div>
+          <div>
+            <label class="text-black font-bold" for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email"
+                  placeholder="{{ user.email }}"
+                  class="block w-full px-4 py-2 mt-2 text-black bg-white border border-black rounded-md
+                          focus:border-[#ef0] focus:ring focus:ring-pink-200 focus:ring-opacity-50
+                          focus:outline-none">
+          </div>
+          <div>
+            <label class="text-black font-bold" for="adress">Dirección</label>
+            <input id="adress" name="adress" type="text"
+                  placeholder="{{ user.adress }}"
+                  class="block w-full px-4 py-2 mt-2 text-black bg-white border border-black rounded-md
+                          focus:border-[#ef0] focus:ring focus:ring-pink-200 focus:ring-opacity-50
+                          focus:outline-none">
+          </div>
+          <div>
+            <label class="text-black font-bold" for="phone">Teléfono</label>
+            <input id="phone" name="phone" type="text"
+                  placeholder="+57 {{ user.phone }}"
+                  class="block w-full px-4 py-2 mt-2 text-black bg-white border border-black rounded-md
+                          focus:border-[#ef0] focus:ring focus:ring-pink-200 focus:ring-opacity-50
+                          focus:outline-none">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-sm text-black font-bold">Foto de perfil</label>
+            <div class="mt-2 flex items-center space-x-6">
+              {% if user.profile_photo %}
+                <img src="{{ user.profile_photo.url }}" alt="Foto actual" class="h-16 w-16 rounded-full object-cover border">
+              {% else %}
+                <img src="{% static 'img/default-profile.png' %}" alt="Sin foto" class="h-16 w-16 rounded-full object-cover border">
+              {% endif %}
+              <label for="profile_photo" class="cursor-pointer bg-black text-white px-4 py-2 rounded-md transition">
+                Cambiar foto
+                <input id="profile_photo" name="profile_photo" type="file" class="hidden" accept="image/*">
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-end mt-6 gap-4 items-center">
+          <a href="{% url 'perfil_index' %}" class="font-bold">
+            Cambie de Opinion
+          </a>
+          <button type="submit"
+                  class="px-6 py-2 leading-5 text-white transition-colors duration-200 transform
+                        bg-black rounded-md">
+            Guardar cambios
+          </button>
+        </div>
+      </form>
+      {% if messages %}
+      <div class="my-3">
+        {% for message in messages %}
+          <div 
+            class="p-3 rounded-lg mb-2 border-2
+                  {% if message.tags == 'success' %}border-[#31f300] text-[#31f300]
+                  {% elif message.tags == 'error' %}bg-red-500 text-white
+                  {% elif message.tags == 'warning' %}bg-yellow-500 text-black
+                  {% else %}bg-gray-300 text-black{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    </section>
+
+</body>
+</html>

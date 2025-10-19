@@ -1,0 +1,28 @@
+{% load static %}
+<aside class="fixed bottom-0 left-0 w-full h-[70px] z-20 py-2 shadow-xl bg-[#fff] transition-all duration-200 ease-in border-t-2 flex justify-around items-center" id="sidebar">
+    {% if not user.is_authenticated %}
+    <a href="{% url 'ingreso' %}" class="flex flex-col items-center text-center hover:bg-[#d8d8d8] px-3 py-1 rounded-lg">
+        <img src="{% static 'img/icons/login_icon.png' %}" alt="" class="h-6 w-6">
+        <span class="text-sm font-semibold">Ingresar</span>
+    </a>
+
+    <a href="{% url 'registro' %}" class="flex flex-col items-center text-center hover:bg-[#d8d8d8] px-3 py-1 rounded-lg">
+        <img src="{% static 'img/icons/registro_icon.png' %}" alt="" class="h-6 w-6">
+        <span class="text-sm font-semibold">Registro</span>
+    </a>
+    {% endif %}
+    {% if user.is_authenticated %}
+    <a href="{% url 'logout' %}" class="flex flex-col items-center text-center hover:bg-[#d8d8d8] px-3 py-1 rounded-lg">
+        <img src="{% static 'img/icons/logout_icon.png' %}" alt="" class="h-6 w-6">
+        <span class="text-sm font-semibold">Salir</span>
+    </a>
+    <a href="{% url 'perfil_index' %}" class="flex flex-col items-center text-center hover:bg-[#d8d8d8] px-3 py-1 rounded-lg">
+        {% if user.profile_photo %}
+            <img src="{{ user.profile_photo.url }}" alt="Foto de perfil" class="w-8 h-8 rounded-full">
+        {% else %}
+            <img src="{% static 'img/logo_ana.png' %}" alt="Por defecto" class="w-8 h-8 rounded-full">
+        {% endif %}
+        <span class="text-sm font-semibold">Perfil</span>
+    </a>
+    {% endif %}
+</aside>

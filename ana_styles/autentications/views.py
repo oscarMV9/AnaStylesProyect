@@ -2,12 +2,7 @@ from .models import CustomUser
 from django.contrib.auth import authenticate, login
 from django.shortcuts import redirect,render
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
-
-@login_required
-def home(request):
-    return render(request, 'home.html')
 
 # funcion para manerar el registro de los usuarios
 def registro(request):
@@ -61,6 +56,9 @@ def ingreso(request):
             # se logea el usuario
             login(request, user)
             messages.success(request, f"Bienvenido {user.username}")
+            storage = messages.get_messages(request)
+            for _ in storage:
+                pass
             return redirect('indexPage')
         else:
             # en caso que no sea valido manda mensaje de error
@@ -70,5 +68,6 @@ def ingreso(request):
 
 # funcion para cerrar sesion
 def logout_view(request):
+    # funcion de deslogueo 
     logout(request)
     return redirect('indexPage')

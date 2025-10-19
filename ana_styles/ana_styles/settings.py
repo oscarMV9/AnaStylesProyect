@@ -6,16 +6,22 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# llave secreta de la aplicacion
 SECRET_KEY = 'django-insecure-simwzok)+e5$s=@aul!v0o^0#0kjiawrufq43&555v2xlje-n^'
 
+# nesesario deshabilitar en produccion
 DEBUG = True
 
+# si el debug es = a false hay que configurar en allowed_hosts
 ALLOWED_HOSTS = []
 
+# que modelo utilizara para las autenticaciones 
 AUTH_USER_MODEL = 'autentications.CustomUser'
 
+# ruta del login para las autenticaciones de los usuarios
 LOGIN_URL = '/usuarios/ingreso/'
 
+# las aplicaciones que django utiliza como las apps, y otras dependencias como los archivos estaticos
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -26,8 +32,11 @@ INSTALLED_APPS = [
     'autentications',
     'indexPages',
     'productos',
+    'colorfield',
+    'perfil',
 ]
 
+# configuracion de tailwindcss
 TAILWIND_APP_NAME = "theme"
 
 MIDDLEWARE = [

@@ -1,0 +1,18 @@
+{% load static %}
+<aside class="fixed top-0 left-0 w-full h-[70px] z-20 py-2 shadow-xl bg-[#fff] transition-all duration-200 ease-in border-b-2 flex justify-around items-center" id="sidebar">
+    <div id="logo" class="flex flex-col items-center">
+        <img src="{% static 'img/logo_ana.png' %}" alt="Logo" class="h-10 w-auto" />
+    </div>
+    <a href="{% url 'indexPage' %}" class="flex flex-col items-center text-center hover:bg-[#d8d8d8] px-3 py-1 rounded-lg">
+        <img src="{% static 'img/icons/icon_house.png' %}" alt="" class="h-6 w-6">
+        <span class="text-sm font-semibold">Inicio</span>
+    </a>
+    <a href="{% url 'productos' %}" class="flex flex-col items-center text-center hover:bg-[#d8d8d8] px-3 py-1 rounded-lg">
+        <img src="{% static 'img/icons/logo_producto.png' %}" alt="" class="h-6 w-6">
+        <span class="text-sm font-semibold">Productos</span>
+    </a>
+    <a href="{% url 'registro' %}" class="flex flex-col items-center text-center hover:bg-[#d8d8d8] px-3 py-1 rounded-lg">
+        <img src="{% static 'img/icons/info_icon.png' %}" alt="" class="h-6 w-6">
+        <span class="text-sm font-semibold">Nosotros</span>
+    </a>
+</aside>

@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.exceptions import ValidationError as ModelError
+from colorfield.fields import ColorField
 
 # opciones en el admin con una tupla de generos
 gerder_choices = [
@@ -9,50 +10,6 @@ gerder_choices = [
     ('Niña', 'Niña'),
     ('Bebe','Bebe'),
     ('Unisex','Unisex'),
-]
-
-# opcines en el admin con una tupla de colores principales
-color_1_choices = [
-    ('Rojo', 'Rojo'),
-    ('Azul', 'Azul'),
-    ('Verde', 'Verde'),
-    ('Amarillo', 'Amarillo'),
-    ('Negro', 'Negro'),
-    ('Blanco', 'Blanco'),
-    ('Gris', 'Gris'),
-    ('Rosa', 'Rosa'),
-    ('Morado', 'Morado'),
-    ('Naranja', 'Naranja'),
-    ('Marrón', 'Marrón'),
-    ('Celeste', 'Celeste'),
-    ('Beige', 'Beige'),
-    ('Turquesa', 'Turquesa'),
-    ('Dorado', 'Dorado'),
-    ('Plateado', 'Plateado'),
-    ('Violeta', 'Violeta'),
-    ('Fucsia', 'Fucsia'),
-]
-
-# opciones en el admin con una tupla de colores secundarios
-color_2_choices = [
-    ('Rojo', 'Rojo'),
-    ('Azul', 'Azul'),
-    ('Verde', 'Verde'),
-    ('Amarillo', 'Amarillo'),
-    ('Negro', 'Negro'),
-    ('Blanco', 'Blanco'),
-    ('Gris', 'Gris'),
-    ('Rosa', 'Rosa'),
-    ('Morado', 'Morado'),
-    ('Naranja', 'Naranja'),
-    ('Marrón', 'Marrón'),
-    ('Celeste', 'Celeste'),
-    ('Beige', 'Beige'),
-    ('Turquesa', 'Turquesa'),
-    ('Dorado', 'Dorado'),
-    ('Plateado', 'Plateado'),
-    ('Violeta', 'Violeta'),
-    ('Fucsia', 'Fucsia'),
 ]
 
 # opciones en el admin con una tupla de tallas
@@ -80,9 +37,9 @@ class Producto(models.Model):
     # campo para las opciones de genero 
     gender = models.CharField(choices=gerder_choices,max_length=20, verbose_name="genero")
     # campo para las opciones del color principal
-    color_1 = models.CharField(choices=color_1_choices, max_length=20, verbose_name="color 1")
+    color_1 = ColorField(default="#000000", verbose_name="Color 1")
     # campo para las opciones del color secundario (se puede dejar en blanco)
-    color_2 = models.CharField(choices=color_2_choices, max_length=20, verbose_name="color 2", blank=True)
+    color_2 = ColorField(default="#000000", verbose_name="Color 2", blank=True, null=True)
     # campo para las opciones de la talla
     size = models.CharField(choices=sizes, max_length=20, verbose_name="talla")
     # campo para el precio del producto
